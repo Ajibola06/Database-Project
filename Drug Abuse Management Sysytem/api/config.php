@@ -1,0 +1,19 @@
+<?php
+header("Access-Control-Allow-Origin: *");
+header("Content-Type: application/json; charset=UTF-8");
+
+$servername = "localhost";
+$username = "root";  // Change if needed
+$password = "Al1m!_19";      // Change if needed  
+$dbname = "drugabusedb";
+
+// Create connection
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    http_response_code(500);
+    echo json_encode(["success" => false, "message" => "Database connection failed: " . $conn->connect_error]);
+    exit();
+}
+?>

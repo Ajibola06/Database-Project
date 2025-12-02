@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drug Abuse Management System - Welcome</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .navbar-links a {
+            margin-left: 2rem;
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+        }
+
+        .navbar-links a:hover {
+            color: #667eea;
+        }
+
+        .hero-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            background: white;
+            padding: 3rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 1rem;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .entities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .entity-card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 2rem;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .entity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-left-color: #764ba2;
+        }
+
+        .entity-card h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .entity-card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .attributes {
+            background: white;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+        }
+
+        .attribute-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .attribute-item:last-child {
+            border-bottom: none;
+        }
+
+        .attribute-name {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 8px;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .workflow-diagram {
+            background: #f5f7fa;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .workflow-item {
+            display: inline-block;
+            background: white;
+            padding: 1rem 1.5rem;
+            margin: 0.5rem;
+            border-radius: 5px;
+            border: 2px solid #667eea;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .workflow-item:not(:last-child)::after {
+            content: " → ";
+            margin-left: 1rem;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .database-schema {
+            background: #f5f7fa;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            overflow-x: auto;
+        }
+
+        .schema-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .schema-table th {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .schema-table td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .schema-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .entity-type {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .primary-key {
+            background: #e8f4f8;
+            color: #0066cc;
+        }
+
+        .foreign-key {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .regular-field {
+            background: #e7f3ff;
+            color: #004085;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            color: #f92672;
+        }
+
+        .string {
+            color: #e6db74;
+        }
+
+        .number {
+            color: #ae81ff;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .entities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-brand">🇳🇬 Drug Abuse Management System</div>
+            <div class="navbar-links">
+                <a href="#entities">Entities</a>
+                <a href="#features">Features</a>
+                <a href="#workflow">Workflow</a>
+                <a href="#technical">Technical</a>
+                <a href="login.html">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>🏥 Drug Abuse Management System</h1>
+            <p>Nigeria's Leading Platform for Substance Abuse Treatment & Recovery Management</p>
+            <div class="hero-buttons">
+                <a href="login.html" class="btn btn-primary">Access Dashboard</a>
+                <a href="#entities" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Features Section -->
+        <section id="features" class="section">
+            <h2>🎯 Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h4>Patient Management</h4>
+                    <p>Comprehensive patient tracking with medical history and recovery progress</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h4>Session Scheduling</h4>
+                    <p>Manage treatment sessions and therapy appointments efficiently</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💊</div>
+                    <h4>Substance Monitoring</h4>
+                    <p>Track and monitor different substances with risk level assessment</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h4>Analytics & Reporting</h4>
+                    <p>Detailed reports on treatment progress and recovery statistics</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍⚕️</div>
+                    <h4>Staff Management</h4>
+                    <p>Organize therapists and healthcare professionals efficiently</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h4>Secure Access</h4>
+                    <p>Role-based authentication for patients, staff, and administrators</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Database Entities Section -->
+        <section id="entities" class="section">
+            <h2>📊 System Entities & Data Structure</h2>
+            <p>The Drug Abuse Management System uses the following core entities to manage all aspects of treatment and patient care:</p>
+
+            <div class="entities-grid">
+                <!-- Users Entity -->
+                <div class="entity-card">
+                    <h4>👤 Users</h4>
+                    <p>Central authentication and user management entity for all system users.</p>
+                    <div class="attributes">
+                        <div class="attribute-item">
+                            <span class="attribute-name">UserID</span> - Primary key (Integer)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">Email</span> - Unique user email (String)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">Password</span> - Encrypted password (String)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">UserType</span> - patient|staff|admin (Enum)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">IsActive</span> - Account status (Boolean)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patient Entity -->
+                <div class="entity-card">
+                    <h4>🏥 Patient</h4>
+                    <p>Stores patient personal and medical information for drug abuse treatment.</p>
+                    <div class="attributes">
+                        <div class="attribute-item">
+                            <span class="attribute-name">PatientID</span> - Primary key (Integer)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">UserID</span> - Foreign key to Users (Integer)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">FullName</span> - Patient name (String)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">PhoneNumber</span> - Contact number (String)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">Age</span> - Patient age (Integer)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">Role</span> - Inpatient|Outpatient (Enum)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">EmergencyContactName</span> - Emergency contact (String)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">EmergencyContactPhone</span> - Emergency number (String)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">RegistrationDate</span> - Enrollment date (DateTime)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- StaffTherapist Entity -->
+                <div class="entity-card">
+                    <h4>👨‍⚕️ StaffTherapist</h4>
+                    <p>Healthcare professionals managing patient treatment and therapy sessions.</p>
+                    <div class="attributes">
+                        <div class="attribute-item">
+                            <span class="attribute-name">StaffID</span> - Primary key (Integer)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">UserID</span> - Foreign key to Users (Integer)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">Name</span> - Staff name (String)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">Department</span> - Department/Specialty (String)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">PhoneNumber</span> - Contact number (String)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">License</span> - Professional license (String)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drug Entity -->
+                <div class="entity-card">
+                    <h4>💊 Drug</h4>
+                    <p>Repository of substances monitored in the treatment system with risk levels.</p>
+                    <div class="attributes">
+                        <div class="attribute-item">
+                            <span class="attribute-name">DrugID</span> - Primary key (Integer)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">DrugName</span> - Substance name (String)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">DrugType</span> - Category of drug (String)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">Status</span> - Monitoring status (String)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">Description</span> - Drug details (Text)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TreatmentProgram Entity -->
+                <div class="entity-card">
+                    <h4>🏥 TreatmentProgram</h4>
+                    <p>Structured programs designed for recovery with specific therapeutic approaches.</p>
+                    <div class="attributes">
+                        <div class="attribute-item">
+                            <span class="attribute-name">ProgramID</span> - Primary key (Integer)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">ProgramName</span> - Program name (String)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">Description</span> - Program details (Text)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">Duration</span> - Program length in weeks (Integer)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">StartDate</span> - Program start (DateTime)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VisitSession Entity -->
+                <div class="entity-card">
+                    <h4>📅 VisitSession</h4>
+                    <p>Records of individual therapy sessions between patient and staff member.</p>
+                    <div class="attributes">
+                        <div class="attribute-item">
+                            <span class="attribute-name">SessionID</span> - Primary key (Integer)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">PatientID</span> - FK to Patient (Integer)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">StaffID</span> - FK to StaffTherapist (Integer)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">DrugID</span> - FK to Drug (Integer)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">ProgramID</span> - FK to TreatmentProgram (Integer)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">VisitDate</span> - Session date (DateTime)
+                        </div>
+                        <div class="attribute-item">
+                            <span class="attribute-name">Notes</span> - Session observations (Text)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Database Schema Details -->
+        <section class="section">
+            <h2>🗄️ Detailed Database Schema</h2>
+            
+            <div class="database-schema">
+                <table class="schema-table">
+                    <thead>
+                        <tr>
+                            <th>Entity</th>
+                            <th>Field Name</th>
+                            <th>Data Type</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Users Table -->
+                        <tr>
+                            <td rowspan="5"><strong>Users</strong></td>
+                            <td>UserID</td>
+                            <td>INT</td>
+                            <td><span class="entity-type primary-key">PK</span></td>
+                            <td>Unique user identifier</td>
+                        </tr>
+                        <tr>
+                            <td>Email</td>
+                            <td>VARCHAR(100)</td>
+                            <td><span class="entity-type regular-field">Unique</span></td>
+                            <td>User email address</td>
+                        </tr>
+                        <tr>
+                            <td>Password</td>
+                            <td>VARCHAR(255)</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Encrypted password</td>
+                        </tr>
+                        <tr>
+                            <td>UserType</td>
+                            <td>ENUM</td>
+                            <td><span class="entity-type regular-field">Enum</span></td>
+                            <td>patient, staff, admin</td>
+                        </tr>
+                        <tr>
+                            <td>IsActive</td>
+                            <td>BOOLEAN</td>
+                            <td><span class="entity-type regular-field">Bool</span></td>
+                            <td>Account active status</td>
+                        </tr>
+
+                        <!-- Patient Table -->
+                        <tr>
+                            <td rowspan="9"><strong>Patient</strong></td>
+                            <td>PatientID</td>
+                            <td>INT</td>
+                            <td><span class="entity-type primary-key">PK</span></td>
+                            <td>Unique patient identifier</td>
+                        </tr>
+                        <tr>
+                            <td>UserID</td>
+                            <td>INT</td>
+                            <td><span class="entity-type foreign-key">FK</span></td>
+                            <td>Reference to Users table</td>
+                        </tr>
+                        <tr>
+                            <td>FullName</td>
+                            <td>VARCHAR(100)</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Patient full name</td>
+                        </tr>
+                        <tr>
+                            <td>PhoneNumber</td>
+                            <td>VARCHAR(20)</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Contact phone number</td>
+                        </tr>
+                        <tr>
+                            <td>Age</td>
+                            <td>INT</td>
+                            <td><span class="entity-type regular-field">Number</span></td>
+                            <td>Patient age in years</td>
+                        </tr>
+                        <tr>
+                            <td>Role</td>
+                            <td>ENUM</td>
+                            <td><span class="entity-type regular-field">Enum</span></td>
+                            <td>Inpatient or Outpatient</td>
+                        </tr>
+                        <tr>
+                            <td>EmergencyContactName</td>
+                            <td>VARCHAR(100)</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Emergency contact person</td>
+                        </tr>
+                        <tr>
+                            <td>EmergencyContactPhone</td>
+                            <td>VARCHAR(20)</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Emergency contact number</td>
+                        </tr>
+                        <tr>
+                            <td>RegistrationDate</td>
+                            <td>DATE</td>
+                            <td><span class="entity-type regular-field">DateTime</span></td>
+                            <td>Date of patient registration</td>
+                        </tr>
+
+                        <!-- StaffTherapist Table -->
+                        <tr>
+                            <td rowspan="6"><strong>StaffTherapist</strong></td>
+                            <td>StaffID</td>
+                            <td>INT</td>
+                            <td><span class="entity-type primary-key">PK</span></td>
+                            <td>Unique staff identifier</td>
+                        </tr>
+                        <tr>
+                            <td>UserID</td>
+                            <td>INT</td>
+                            <td><span class="entity-type foreign-key">FK</span></td>
+                            <td>Reference to Users table</td>
+                        </tr>
+                        <tr>
+                            <td>Name</td>
+                            <td>VARCHAR(100)</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Staff full name</td>
+                        </tr>
+                        <tr>
+                            <td>Department</td>
+                            <td>VARCHAR(50)</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Department or specialty</td>
+                        </tr>
+                        <tr>
+                            <td>PhoneNumber</td>
+                            <td>VARCHAR(20)</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Staff contact number</td>
+                        </tr>
+                        <tr>
+                            <td>License</td>
+                            <td>VARCHAR(50)</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Professional license number</td>
+                        </tr>
+
+                        <!-- Drug Table -->
+                        <tr>
+                            <td rowspan="5"><strong>Drug</strong></td>
+                            <td>DrugID</td>
+                            <td>INT</td>
+                            <td><span class="entity-type primary-key">PK</span></td>
+                            <td>Unique drug identifier</td>
+                        </tr>
+                        <tr>
+                            <td>DrugName</td>
+                            <td>VARCHAR(100)</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Name of substance</td>
+                        </tr>
+                        <tr>
+                            <td>DrugType</td>
+                            <td>VARCHAR(50)</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Category/type of drug</td>
+                        </tr>
+                        <tr>
+                            <td>Status</td>
+                            <td>VARCHAR(50)</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Monitoring status</td>
+                        </tr>
+                        <tr>
+                            <td>Description</td>
+                            <td>TEXT</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Drug details and effects</td>
+                        </tr>
+
+                        <!-- TreatmentProgram Table -->
+                        <tr>
+                            <td rowspan="5"><strong>TreatmentProgram</strong></td>
+                            <td>ProgramID</td>
+                            <td>INT</td>
+                            <td><span class="entity-type primary-key">PK</span></td>
+                            <td>Unique program identifier</td>
+                        </tr>
+                        <tr>
+                            <td>ProgramName</td>
+                            <td>VARCHAR(100)</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Name of program</td>
+                        </tr>
+                        <tr>
+                            <td>Description</td>
+                            <td>TEXT</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Program details and goals</td>
+                        </tr>
+                        <tr>
+                            <td>Duration</td>
+                            <td>INT</td>
+                            <td><span class="entity-type regular-field">Number</span></td>
+                            <td>Duration in weeks</td>
+                        </tr>
+                        <tr>
+                            <td>StartDate</td>
+                            <td>DATE</td>
+                            <td><span class="entity-type regular-field">DateTime</span></td>
+                            <td>Program start date</td>
+                        </tr>
+
+                        <!-- VisitSession Table -->
+                        <tr>
+                            <td rowspan="7"><strong>VisitSession</strong></td>
+                            <td>SessionID</td>
+                            <td>INT</td>
+                            <td><span class="entity-type primary-key">PK</span></td>
+                            <td>Unique session identifier</td>
+                        </tr>
+                        <tr>
+                            <td>PatientID</td>
+                            <td>INT</td>
+                            <td><span class="entity-type foreign-key">FK</span></td>
+                            <td>Reference to Patient table</td>
+                        </tr>
+                        <tr>
+                            <td>StaffID</td>
+                            <td>INT</td>
+                            <td><span class="entity-type foreign-key">FK</span></td>
+                            <td>Reference to StaffTherapist table</td>
+                        </tr>
+                        <tr>
+                            <td>DrugID</td>
+                            <td>INT</td>
+                            <td><span class="entity-type foreign-key">FK</span></td>
+                            <td>Reference to Drug table</td>
+                        </tr>
+                        <tr>
+                            <td>ProgramID</td>
+                            <td>INT</td>
+                            <td><span class="entity-type foreign-key">FK</span></td>
+                            <td>Reference to TreatmentProgram table</td>
+                        </tr>
+                        <tr>
+                            <td>VisitDate</td>
+                            <td>DATETIME</td>
+                            <td><span class="entity-type regular-field">DateTime</span></td>
+                            <td>Date and time of session</td>
+                        </tr>
+                        <tr>
+                            <td>Notes</td>
+                            <td>TEXT</td>
+                            <td><span class="entity-type regular-field">Text</span></td>
+                            <td>Session notes and observations</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Entity Relationships -->
+        <section id="workflow" class="section">
+            <h2>🔗 Entity Relationships & Workflow</h2>
+            
+            <h3>Data Flow Relationships:</h3>
+            <div class="workflow-diagram">
+                <div class="workflow-item">Users</div>
+                <div class="workflow-item">Patient/StaffTherapist</div>
+                <div class="workflow-item">VisitSession</div>
+                <div class="workflow-item">Drug</div>
+                <div class="workflow-item">Reports</div>
+            </div>
+
+            <h3>Treatment Process Workflow:</h3>
+            <ol style="margin: 2rem 0; padding-left: 2rem; line-height: 2;">
+                <li><strong>Patient Registration:</strong> Patient creates account via Users table, linked to Patient entity</li>
+                <li><strong>Staff Assignment:</strong> Healthcare staff from StaffTherapist table assigned to patient</li>
+                <li><strong>Program Enrollment:</strong> Patient enrolled in a TreatmentProgram with defined duration</li>
+                <li><strong>Substance Monitoring:</strong> Drug(s) are identified and tracked from Drug entity</li>
+                <li><strong>Session Recording:</strong> Each VisitSession creates a record connecting patient, staff, drug, and program</li>
+                <li><strong>Progress Tracking:</strong> Session notes track recovery progress and treatment effectiveness</li>
+                <li><strong>Analytics & Reporting:</strong> Data aggregated for treatment reports and program analytics</li>
+            </ol>
+
+            <h3>Key Relationships:</h3>
+            <ul style="margin: 2rem 0; padding-left: 2rem; line-height: 2;">
+                <li><strong>Users → Patient:</strong> One user can be one patient (1:1)</li>
+                <li><strong>Users → StaffTherapist:</strong> One user can be one staff member (1:1)</li>
+                <li><strong>Patient → VisitSession:</strong> One patient can have many sessions (1:N)</li>
+                <li><strong>StaffTherapist → VisitSession:</strong> One staff member can conduct many sessions (1:N)</li>
+                <li><strong>Drug → VisitSession:</strong> One drug can be monitored in many sessions (1:N)</li>
+                <li><strong>TreatmentProgram → VisitSession:</strong> One program can have many sessions (1:N)</li>
+            </ul>
+        </section>
+
+        <!-- Technical Details -->
+        <section id="technical" class="section">
+            <h2>🛠️ Technical Implementation</h2>
+            
+            <h3>System Architecture:</h3>
+            <ul style="margin: 2rem 0; padding-left: 2rem; line-height: 2;">
+                <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript (Vanilla)</li>
+                <li><strong>Backend:</strong> PHP with REST API</li>
+                <li><strong>Database:</strong> MySQL</li>
+                <li><strong>Authentication:</strong> Session-based with email/password</li>
+                <li><strong>API Base:</strong> /api/api/ (REST endpoints)</li>
+            </ul>
+
+            <h3>API Endpoints:</h3>
+            <div class="code-block">
+auth.php?action=login - POST request for user authentication
+auth.php?action=signup - POST request for new user registration
+
+data.php?action=getPatients - GET all patients
+data.php?action=getSessions - GET treatment sessions
+data.php?action=getDrugs - GET monitored substances
+            </div>
+
+            <h3>Authentication Flow:</h3>
+            <div class="code-block">
+1. User submits login credentials (email, password, userType)
+2. System queries Users table for matching credentials
+3. User role-based access control (Patient/Staff/Admin)
+4. Token generated and stored in localStorage
+5. Dashboard displayed based on user role
+            </div>
+
+            <h3>Example Data Retrieval:</h3>
+            <div class="code-block">
+<span class="highlight">// Get all patients with their associated data</span>
+SELECT p.*, u.Email 
+FROM Patient p 
+LEFT JOIN Users u ON p.UserID = u.UserID 
+ORDER BY p.PatientID;
+
+<span class="highlight">// Get treatment sessions with all related entities</span>
+SELECT vs.*, 
+       p.FullName as PatientName, 
+       s.Name as StaffName, 
+       d.DrugName, 
+       tp.ProgramName
+FROM VisitSession vs
+LEFT JOIN Patient p ON vs.PatientID = p.PatientID
+LEFT JOIN StaffTherapist s ON vs.StaffID = s.StaffID  
+LEFT JOIN Drug d ON vs.DrugID = d.DrugID
+LEFT JOIN TreatmentProgram tp ON vs.ProgramID = tp.ProgramID
+ORDER BY vs.VisitDate DESC;
+            </div>
+        </section>
+
+        <!-- Access Guide -->
+        <section class="section">
+            <h2>📱 System Access Guide</h2>
+            
+            <h3>User Roles & Permissions:</h3>
+            <div class="entities-grid">
+                <div class="entity-card">
+                    <h4>👥 Patient Account</h4>
+                    <p>View personal treatment progress and session history</p>
+                    <div class="attributes">
+                        <div class="attribute-item">✓ View my profile</div>
+                        <div class="attribute-item">✓ Track sessions</div>
+                        <div class="attribute-item">✓ View assigned therapist</div>
+                        <div class="attribute-item">✓ Access recovery resources</div>
+                    </div>
+                </div>
+
+                <div class="entity-card">
+                    <h4>👨‍⚕️ Staff Account</h4>
+                    <p>Manage patient treatment and monitor progress</p>
+                    <div class="attributes">
+                        <div class="attribute-item">✓ Manage patients</div>
+                        <div class="attribute-item">✓ Schedule sessions</div>
+                        <div class="attribute-item">✓ Record treatment notes</div>
+                        <div class="attribute-item">✓ Generate reports</div>
+                    </div>
+                </div>
+
+                <div class="entity-card">
+                    <h4>🔐 Admin Account</h4>
+                    <p>System administration and full data access</p>
+                    <div class="attributes">
+                        <div class="attribute-item">✓ Manage all users</div>
+                        <div class="attribute-item">✓ View all data</div>
+                        <div class="attribute-item">✓ System settings</div>
+                        <div class="attribute-item">✓ Generate analytics</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Getting Started:</h3>
+            <ol style="margin: 2rem 0; padding-left: 2rem; line-height: 2;">
+                <li>Click "Access Dashboard" to go to login page</li>
+                <li>Create a new account or login with existing credentials</li>
+                <li>Select your account type (Patient/Staff)</li>
+                <li>Provide required information for registration</li>
+                <li>Access the dashboard to manage treatment and data</li>
+            </ol>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Drug Abuse Management System. National Drug Abuse Treatment Initiative</p>
+        <p>🇳🇬 Confidential • Secure • Effective Recovery Management Platform</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">Database Entities: Users • Patient • StaffTherapist • Drug • TreatmentProgram • VisitSession</p>
+    </footer>
+</body>
+</html>

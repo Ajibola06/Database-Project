@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Week</title>
+    <script src="https://kit.fontawesome.com/ca8f84be4d.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- mobile drop dowm menu starts-->
+    <div class="mobile-menu" id="drop-down">
+        <div class="x-icon" onclick="closeNav()">
+            <i class="fa-solid fa-xmark" id="menu-btn-2"></i>
+        </div>
+        <nav>
+            <ul class="mobile-nav">
+                <li class="">
+                    <a href="./index.html" onclick="closeNav()">
+                        <img class="mobile-logo" src="./images/Fashion Phest.png" alt="Logo">
+                    </a>
+                </li>
+                <li ><a href="./about.html" onclick="closeNav()">About</a></li>
+                <li ><a href="#programs" onclick="closeNav()">Program</a></li>
+                <li ><a href="#join" onclick="closeNav()">Join</a></li>
+                <li ><a href="#sponsors" onclick="closeNav()">Sponsor</a></li>
+                <li ><a href="#" onclick="closeNav()">News</a></li>
+              </ul>
+        </nav>
+    </div>
+    <!-- mobile drop dowm menu ends -->
+    <div class="main-container" id="container">
+        <section class="top-section">
+            <header>
+                <div class="hamburger-icon">
+                    <i class="fa-sharp fa-solid fa-bars" onclick="openNav()"></i>
+                </div>
+                <!-- for desktop -->
+                <nav class="navbar-1">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <a class="nav-items" href="#">English</a>
+                    <a class="nav-items" href="#">My Page</a>
+                    <a class="nav-items" href="#">Logout</a>
+                </nav>
+                <nav class="menu">
+                    <div class="desktop-logo">
+                       <a href="./index.html"> <img src="./images/Fashion Phest.png" alt="logo"></a>
+                    </div>
+                    <ul class="navbar-2">
+                        <li><a class="nav-items2" href="./about.html">About</a></li>
+                        <li><a class="nav-items2" href="#programs">Program</a></li>
+                        <li><a class="nav-items2" href="#">Join</a></li>
+                        <li><a class="nav-items2" href="#sponsors">Sponsor</a></li>
+                        <li><a class="nav-items2" href="#">News</a></li>
+                        <li class="campaign"><a class="nav-items2 campaign-text " href="#">FP Campaign</a></li>
+                    </ul>
+                </nav>
+            </header>
+            <section class="hero-section">
+                <div class="hero-header-div">
+                    <div>
+                        <h3>"Hello! Fashion Lovers"</h3>
+                    </div>
+                    <h1>FASHION FEST PRESENTS FASHION WEEK 2025</h1>
+                </div>
+                <div class="fashion-quote">
+                    <p>A Fashion celebration believing in the value of openess and sharing, creating a fashion trend with people from over 80 countries, taking place December Lagos, Nigeria.</p>
+                </div>
+                <div class="time-location">
+                    <h2>2025.10.12(FRI) ~ 12(SAT)</h2>
+                    <p>@ National Gallery of Modern Art</p>
+                </div>
+
+            </section>
+        </section>
+
+        <section class="program-section" id="programs">
+            <div>
+                <h3 class="program-header">Main Program</h3>
+            </div>
+            <hr class="hr">
+            <ul class="programs-holder">
+                <li class="programs">
+                    <div class="program-icon">
+                        <div>
+                            <span class="material-symbols-outlined">
+                                co_present
+                                </span>
+                        </div>
+                        <h4>Lecture</h4>
+                    </div>
+                    <div class="program-text">
+                        <p>Listen to the designer from various countries about the fashion latest trends.</p>
+                    </div>
+                </li>
+
+                <li class="programs">
+                    <div class="program-icon">
+                        <div>
+                            <span class="material-symbols-outlined">
+                                diversity_1
+                                </span>
+                        </div>
+                        <h4>Exhition</h4>
+                    </div>
+                    <div class="program-text">
+                        <p>Appreciate various creations applying to fashion license of artist, organized from Lagos art center.</p>
+                    </div>
+                </li>
+
+                <li class="programs">
+                    <div class="program-icon">
+                        <div>
+                            <i class="fa-brands fa-rocketchat"></i>
+                        </div>
+                        <h4>Forum</h4>
+                    </div>
+                    <div class="program-text">
+                        <p>Have time to share your thoughts and opinions with experts for each topic.</p>
+                    </div>
+                </li>
+
+                <li class="programs">
+                    <div class="program-icon">
+                        <div>
+                            <i class="fa-solid fa-cubes"></i>
+                        </div>
+                        <h4>Workshop</h4>
+                    </div>
+                    <div class="program-text">
+                        <p>Try creating your own work using using tools that would be provided instead of just watching.</p>
+                    </div>
+                </li>
+
+                <li class="programs">
+                    <div class="program-icon">
+                        <div>
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+                        <h4>Network</h4>
+                    </div>
+                    <div class="program-text">
+                        <p>Get opportunities to network with FP affailiates around the world, also after the fashion week.</p>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="button">
+                <button type="button" id="join" name="join" class="red-button">Join FP Fashion Week 2022</button>
+            </div>
+            <!-- for desktop -->
+            <a class="see-more" href="">SEE THE WHOLE PROGRAM</a>
+        </section>
+
+        <section class="speakers-section">
+            <div>
+                <h3 class="speaker-header">Featured Speakers</h3>
+            </div>
+            <hr class="hr">
+            <div class="speakers-holder">
+               
+            </div>
+        </section>
+
+        <section class="partners-section" id="sponsors">
+            <div class="partner-header">
+                <h3 class="program-header">Partners</h3>
+            </div>
+            <hr class="hr">
+            <div class="partners">
+                <div class="partner-img">
+                    <img src="./images/partner1.png" alt="partner-image">
+                </div>
+                <div class="partner-img">
+                    <img src="./images/partner2.png" alt="partner-image">
+                </div>
+                <div class="partner-img">
+                    <img src="./images/partner3.png" alt="partner-image">
+                </div>
+                <div class="partner-img">
+                    <img src="./images/partner4.png" alt="partner-image">
+                </div>
+                <div class="partner-img">
+                    <img src="./images/partner5.png" alt="partner-image">
+                </div>
+            </div>
+        </section>
+        <footer >
+            <div class="footer-image">
+                <img src="./images/Fashion Phest.png" alt="">
+            </div>
+            <div class="footer-text">
+                <p>2025 Fashion Fest's Week </p>
+                <p>Some Rights reserved</p>
+            </div>
+            <!-- for desktop -->
+            <div class="footer-text footer-text1">
+                <p>2025 Fashion Fest's Week Some Rights reserve</p>
+                <p>Designed by Group22 The milk of the milky way. </p>
+            </div>
+        </footer>
+
+    </div>
+    <script src="./script.js"></script>
+</body>
+</html>

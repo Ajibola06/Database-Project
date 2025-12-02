@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Drug Abuse Monitoring System - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/auth.js"></script>
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-header">
+            <h1>🏥 Drug Abuse Monitoring System</h1>
+            <p>Nigeria Substance Abuse Treatment & Recovery Platform</p>
+        </div>
+
+        <div class="login-card">
+            <!-- Login Form -->
+            <div class="form-section active" id="loginSection">
+                <h2>Login to Your Account</h2>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="loginEmail" required placeholder="example@email.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required placeholder="Enter your password">
+                    </div>
+                    <div class="input-group">
+                        <label>Login As</label>
+                        <select id="userType" required>
+                            <option value="">Select Account Type</option>
+                            <option value="patient">Patient</option>
+                            <option value="staff">Healthcare Staff</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <p class="switch-form">
+                    Don't have an account? <a href="#" onclick="showSignup()">Sign up here</a>
+                </p>
+            </div>
+
+            <!-- Signup Form -->
+            <div class="form-section" id="signupSection">
+                <h2>Create New Account</h2>
+                <form id="signupForm">
+                    <div class="input-group">
+                        <label>Account Type</label>
+                        <select id="signupUserType" required onchange="toggleSignupFields()">
+                            <option value="">Select Account Type</option>
+                            <option value="patient">Patient Registration</option>
+                            <option value="staff">Staff Registration</option>
+                        </select>
+                    </div>
+
+                    <!-- Common Fields -->
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="signupEmail" required placeholder="example@email.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="signupPassword" required placeholder="Create secure password">
+                    </div>
+
+                    <!-- Patient Specific Fields -->
+                    <div id="patientFields" class="hidden">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="patientName" placeholder="Enter full name">
+                        </div>
+                        <div class="input-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="patientPhone" placeholder="e.g., 08012345678">
+                        </div>
+                        <div class="input-group">
+                            <label>Date of Birth</label>
+                            <input type="date" id="patientDOB">
+                        </div>
+                        <div class="input-group">
+                            <label>Gender</label>
+                            <select id="patientGender">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Staff Specific Fields -->
+                    <div id="staffFields" class="hidden">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="staffName" placeholder="Dr. John Doe">
+                        </div>
+                        <div class="input-group">
+                            <label>Department</label>
+                            <input type="text" id="staffDepartment" placeholder="e.g., Psychiatry">
+                        </div>
+                        <div class="input-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="staffPhone" placeholder="e.g., 08012345678">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Create Account</button>
+                </form>
+                <p class="switch-form">
+                    Already have an account? <a href="#" onclick="showLogin()">Login here</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="login-footer">
+            <p>🇳🇬 National Drug Abuse Treatment Initiative • Confidential & Secure</p>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

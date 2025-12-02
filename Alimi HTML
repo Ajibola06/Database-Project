@@ -1,0 +1,436 @@
+<!-- <!DOCTYPE html>
+<html>
+    <head>
+        <title>Class Work2</title>
+        <link rel="stylesheet" href="class.css">
+    </head>
+
+     -->
+    // ...existing code...
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Babcock University — Home</title>
+
+  <style>
+    :root{
+      --babcock-blue: #0b4f8c; /* deep blue */
+      --babcock-gold: #d4af37; /* gold */
+      --white: #ffffff;
+      --muted: #f7f9fb;
+      --text-dark: #0b2a3f;
+      --max-width: 1100px;
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--text-dark);
+      background: linear-gradient(180deg,var(--muted) 0%, #fff 40%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:0 20px;
+    }
+
+    /* Header */
+    header{
+      background:var(--white);
+      border-bottom:4px solid rgba(11,79,140,0.06);
+      position:sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter: blur(4px);
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:var(--babcock-blue);
+    }
+    .brand .shield{
+      width:48px;
+      height:48px;
+      border-radius:8px;
+      background:linear-gradient(135deg,var(--babcock-blue),#0860a6);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--white);
+      font-weight:700;
+      box-shadow:0 2px 6px rgba(11,79,140,0.15);
+      font-size:18px;
+    }
+    .brand h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:0.2px;
+    }
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:12px;
+      margin:0;
+      padding:0;
+      align-items:center;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--babcock-blue);
+      padding:8px 10px;
+      border-radius:6px;
+      font-weight:600;
+      font-size:14px;
+    }
+    nav a:hover{background:rgba(11,79,140,0.06)}
+
+    .cta{
+      background:var(--babcock-gold);
+      color:var(--white);
+      padding:8px 14px;
+      border-radius:8px;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow:0 4px 10px rgba(212,175,55,0.15);
+    }
+
+    /* Hero */
+    .hero{
+      background:
+        linear-gradient(180deg, rgba(11,79,140,0.08), rgba(11,79,140,0.02)),
+        linear-gradient(90deg, rgba(212,175,55,0.03), rgba(255,255,255,0));
+      padding:56px 0;
+      display:flex;
+      align-items:center;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:28px;
+      align-items:center;
+    }
+    .hero h2{
+      margin:0 0 12px 0;
+      font-size:34px;
+      color:var(--babcock-blue);
+      line-height:1.05;
+    }
+    .hero p{
+      margin:0 0 20px 0;
+      color:#11405e;
+      max-width:60ch;
+      font-size:16px;
+    }
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .search-card{
+      background:var(--white);
+      border-radius:12px;
+      padding:18px;
+      box-shadow:0 6px 18px rgba(11,79,140,0.06);
+      display:flex;
+      gap:8px;
+      align-items:center;
+      margin-top:18px;
+    }
+    .search-card input{
+      border:1px solid #e6eef6;
+      padding:10px 12px;
+      border-radius:8px;
+      flex:1;
+      font-size:14px;
+    }
+    .search-card button{
+      background:var(--babcock-blue);
+      color:var(--white);
+      border:none;
+      padding:10px 14px;
+      border-radius:8px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .hero-visual{
+      background:
+        linear-gradient(135deg, rgba(11,79,140,0.92), rgba(8,96,166,0.92)),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560"></svg>');
+      color:var(--white);
+      border-radius:12px;
+      padding:22px;
+      min-height:220px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow:0 12px 30px rgba(11,79,140,0.12);
+      position:relative;
+      overflow:hidden;
+    }
+    .stats{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .stat{
+      background:rgba(255,255,255,0.08);
+      padding:8px 10px;
+      border-radius:8px;
+      font-weight:600;
+      font-size:13px;
+    }
+
+    /* Sections */
+    section.cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin:34px 0;
+    }
+    .card{
+      background:var(--white);
+      padding:18px;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(11,79,140,0.04);
+      min-height:120px;
+    }
+    .card h3{margin:0 0 8px 0;color:var(--babcock-blue)}
+    .card p{margin:0;color:#244a61;font-size:14px}
+
+    .news{
+      display:grid;
+      grid-template-columns:2fr 1fr;
+      gap:18px;
+      margin:18px 0 40px 0;
+    }
+    .news-list article{
+      display:flex;
+      gap:12px;
+      padding:12px 0;
+      border-bottom:1px solid #eef6fb;
+    }
+    .news-list h4{margin:0;font-size:16px;color:var(--babcock-blue)}
+    .event{
+      background:linear-gradient(180deg,var(--white),#fbfbfb);
+      padding:12px;
+      border-radius:10px;
+      box-shadow:0 6px 18px rgba(11,79,140,0.03);
+    }
+
+    footer{
+      background:linear-gradient(180deg,#06283b 0%, #041726 100%);
+      color:rgba(255,255,255,0.94);
+      padding:28px 0;
+      margin-top:40px;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1fr 220px;
+      gap:18px;
+      align-items:start;
+    }
+    footer a{color:var(--babcock-gold);text-decoration:none;font-weight:700}
+    .small{font-size:13px;color:rgba(255,255,255,0.8)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr}
+      section.cards{grid-template-columns:repeat(2,1fr)}
+      .news{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      nav ul{display:none}
+      .topbar{padding:12px}
+      .brand h1{font-size:16px}
+      section.cards{grid-template-columns:1fr}
+      .hero h2{font-size:26px}
+    }
+
+  </style>
+</head>
+<body>
+  <header role="banner">
+    <div class="container topbar" role="navigation" aria-label="Main navigation">
+      <a class="brand" href="#">
+        <div class="shield" aria-hidden="true">BU</div>
+        <div>
+          <h1>Babcock University</h1>
+          <div style="font-size:12px;color:#3b5f7a;margin-top:4px">Integrity • Service • Excellence</div>
+        </div>
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a class="cta" href="#apply">Apply</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <h2 id="hero-heading">Welcome to Babcock University — A community of learning and service</h2>
+          <p>We are committed to academic excellence, spiritual development and service to humanity. Explore undergraduate and postgraduate programs, research initiatives, and vibrant campus life.</p>
+
+          <div class="actions" role="group" aria-label="Primary actions">
+            <a class="cta" href="#admissions">Get Started</a>
+            <a style="padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--babcock-blue);background:transparent;border:2px solid rgba(11,79,140,0.08);font-weight:700" href="#academics">Programs &amp; Courses</a>
+          </div>
+
+          <div class="search-card" role="search" aria-label="Find a program">
+            <input type="search" placeholder="Search programs, departments or staff" aria-label="Search programs" />
+            <button type="button">Search</button>
+          </div>
+
+        </div>
+
+        <aside class="hero-visual" aria-hidden="false">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div style="font-size:14px;font-weight:700;color:rgba(255,255,255,0.95)">Admission Open 2025/2026</div>
+            <div style="font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.08);font-weight:600">Apply Now</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;">
+            <div class="stats" style="gap:12px">
+              <div class="stat">Undergraduates: 12,500+</div>
+              <div class="stat">Postgraduates: 2,300+</div>
+              <div class="stat">Faculties: 10</div>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+              <div style="background:rgba(255,255,255,0.1);padding:10px;border-radius:10px;font-weight:700">Research</div>
+              <div style="background:rgba(255,255,255,0.1);padding:10px;border-radius:10px;font-weight:700">Campus Life</div>
+              <div style="background:rgba(255,255,255,0.1);padding:10px;border-radius:10px;font-weight:700">Global Links</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <section id="about" style="margin-top:18px">
+        <h2 style="color:var(--babcock-blue);margin-bottom:8px">About Babcock</h2>
+        <p style="max-width:75ch;color:#244a61">Babcock University is a faith-based, student-centered institution focused on transforming lives through quality education, research and community engagement. We combine a rigorous curriculum with opportunities for spiritual and practical development.</p>
+      </section>
+
+      <section id="academics" class="cards" aria-label="Academic offerings">
+        <article class="card">
+          <h3>Undergraduate Programs</h3>
+          <p>Engineering, Business, Medicine, Social Sciences, Computing and more — built for practical skills and employability.</p>
+        </article>
+
+        <article class="card">
+          <h3>Postgraduate & Research</h3>
+          <p>Masters and Doctoral programs with active research centres and collaborative projects.</p>
+        </article>
+
+        <article class="card">
+          <h3>Professional Development</h3>
+          <p>Short courses, certificates and executive education for ongoing professional growth.</p>
+        </article>
+      </section>
+
+      <section id="news" class="news" aria-label="News and events">
+        <div class="news-list">
+          <h3 style="color:var(--babcock-blue);margin-top:0">Latest News</h3>
+
+          <article>
+            <div style="width:96px;height:64px;border-radius:8px;background:linear-gradient(135deg,var(--babcock-blue),#0860a6)"></div>
+            <div>
+              <h4>Convocation 2025: Honouring Excellence</h4>
+              <p class="small">Graduation ceremonies and awards — see schedule and keynote speakers.</p>
+            </div>
+          </article>
+
+          <article>
+            <div style="width:96px;height:64px;border-radius:8px;background:linear-gradient(135deg,var(--babcock-gold),#e1b85a)"></div>
+            <div>
+              <h4>Research Grant Secured for Renewable Energy</h4>
+              <p class="small">Faculty-led team awarded national grant for sustainable energy studies.</p>
+            </div>
+          </article>
+
+          <article>
+            <div style="width:96px;height:64px;border-radius:8px;background:linear-gradient(135deg,#5fb0df,#2b7fb9)"></div>
+            <div>
+              <h4>New Student Orientation</h4>
+              <p class="small">Welcome events, campus tours and student support information for incoming students.</p>
+            </div>
+          </article>
+        </div>
+
+        <aside class="event">
+          <h3 style="color:var(--babcock-blue);margin-top:0">Upcoming Events</h3>
+          <ul style="padding-left:16px;margin:8px 0 0 0;color:#13384e">
+            <li><strong>Oct 27, 2025:</strong> Open Day & Faculty Exhibitions</li>
+            <li><strong>Nov 10, 2025:</strong> Research Symposium</li>
+            <li><strong>Dec 05, 2025:</strong> End of Semester Concert</li>
+          </ul>
+
+          <div style="margin-top:12px">
+            <a href="#events" style="display:inline-block;background:var(--babcock-blue);color:var(--white);padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700">See all events</a>
+          </div>
+        </aside>
+      </section>
+
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <div class="shield" style="width:56px;height:56px;border-radius:10px">BU</div>
+          <div>
+            <div style="font-weight:800">Babcock University</div>
+            <div class="small">Ilishan Remo, Ogun State, Nigeria</div>
+          </div>
+        </div>
+
+        <p class="small" style="max-width:60ch">Contact Admissions: <a href="mailto:admissions@babcock.edu.ng">admissions@babcock.edu.ng</a> • Phone: +234 803 000 0000</p>
+        <p class="small" style="margin-top:12px">Follow us: <a href="#">Twitter</a> • <a href="#">Facebook</a> • <a href="#">Instagram</a></p>
+      </div>
+
+      <div>
+        <h4 style="margin:0 0 8px 0;color:var(--babcock-gold)">Quick Links</h4>
+        <ul style="list-style:none;padding:0;margin:0;color:rgba(255,255,255,0.9)">
+          <li style="margin:8px 0"><a href="#about">About</a></li>
+          <li style="margin:8px 0"><a href="#academics">Academics</a></li>
+          <li style="margin:8px 0"><a href="#admissions">Admissions</a></li>
+          <li style="margin:8px 0"><a href="#news">News</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding-top:16px;color:rgba(255,255,255,0.7);font-size:13px">© 2025 Babcock University. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

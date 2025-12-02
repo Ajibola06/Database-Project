@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Treatment Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/dashboard.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-brand">
+            <h1>🇳🇬 Drug Abuse Monitoring System</h1>
+            <span id="userWelcome">Welcome back!</span>
+        </div>
+        <div class="header-actions">
+            <div class="user-menu">
+                <div class="user-dropdown">
+                    <span id="userName">User</span>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="showUserProfile()">👤 My Profile</a>
+                        <a href="#" onclick="showSettings()">⚙ Settings</a>
+                        <a href="#" onclick="logout()">🚪 Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="nav-section">
+                <h3>Treatment Management</h3>
+                <a href="#patients" class="nav-link active" onclick="showSection('patients')">
+                    👥 My Patients
+                </a>
+                <a href="#sessions" class="nav-link" onclick="showSection('sessions')">
+                    📅 Treatment Sessions
+                </a>
+                <a href="#drugs" class="nav-link" onclick="showSection('drugs')">
+                    💊 Substance Monitoring
+                </a>
+                <a href="#programs" class="nav-link" onclick="showSection('programs')">
+                    🏥 Treatment Programs
+                </a>
+                <a href="#staff" class="nav-link" onclick="showSection('staff')">
+                    👨‍⚕ Staff Management
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <h3>Reports & Analytics</h3>
+                <a href="#reports" class="nav-link" onclick="showSection('reports')">
+                    📊 Treatment Reports
+                </a>
+                <a href="#analytics" class="nav-link" onclick="showSection('analytics')">
+                    📈 Project Analytics
+                </a>
+                <a href="#symptoms" class="nav-link" onclick="showSection('symptoms')">
+                    📋 Symptom Tracking
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <h3>Quick Actions</h3>
+                <a href="#" class="nav-link" onclick="openPatientForm()">
+                    ➕ Add Patient
+                </a>
+                <a href="#" class="nav-link" onclick="openSessionForm()">
+                    ➕ New Session
+                </a>
+                <a href="#" class="nav-link" onclick="openDrugForm()">
+                    ➕ Add Substance
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Patients Section -->
+            <section id="patientsSection" class="content-section active">
+                <div class="section-header">
+                    <h2>👥 Patient Management</h2>
+                    <button class="btn-primary" onclick="openPatientForm()">+ Add New Patient</button>
+                </div>
+                
+                <div class="patients-grid" id="patientsList">
+                    <!-- Patients loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Sessions Section -->
+            <section id="sessionsSection" class="content-section">
+                <div class="section-header">
+                    <h2>📅 Treatment Sessions</h2>
+                    <button class="btn-primary" onclick="openSessionForm()">+ New Session</button>
+                </div>
+                <div class="sessions-container" id="recentSessions">
+                    <!-- Sessions loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Drugs Section -->
+            <section id="drugsSection" class="content-section">
+                <div class="section-header">
+                    <h2>💊 Substance Monitoring</h2>
+                    <button class="btn-primary" onclick="openDrugForm()">+ Add Substance</button>
+                </div>
+                <div id="drugsContent">
+                    <!-- Drugs content loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Programs Section -->
+            <section id="programsSection" class="content-section">
+                <div class="section-header">
+                    <h2>🏥 Treatment Programs</h2>
+                    <button class="btn-primary" onclick="openProgramForm()">+ Add Program</button>
+                </div>
+                <div id="programsContent">
+                    <!-- Programs content loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Staff Section -->
+            <section id="staffSection" class="content-section">
+                <div class="section-header">
+                    <h2>👨‍⚕ Staff Management</h2>
+                    <button class="btn-primary" onclick="openStaffForm()">+ Add Staff</button>
+                </div>
+                <div id="staffContent">
+                    <!-- Staff content loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reportsSection" class="content-section">
+                <div class="section-header">
+                    <h2>📊 Treatment Reports</h2>
+                    <button class="btn-primary" onclick="generateReport()">📄 Generate PDF</button>
+                </div>
+                <div id="reportsContent">
+                    <!-- Reports content loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analyticsSection" class="content-section">
+                <div class="section-header">
+                    <h2>📈 Project Analytics</h2>
+                    <button class="btn-primary" onclick="refreshAnalytics()">🔄 Refresh Data</button>
+                </div>
+                <div id="analyticsContent">
+                    <!-- Analytics content loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Symptoms Section -->
+            <section id="symptomsSection" class="content-section">
+                <div class="section-header">
+                    <h2>📋 Symptom Tracking</h2>
+                    <button class="btn-primary" onclick="openSymptomForm()">+ Add Symptom</button>
+                </div>
+                <div id="symptomsContent">
+                    <!-- Symptoms content loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Content Display Area for dynamic content -->
+            <div class="content-display" id="contentDisplay">
+                <div class="welcome-message">
+                    <h2>Welcome to the Treatment Dashboard</h2>
+                    <p>Select an action from the sidebar to manage patients, monitor treatments, or view analytics.</p>
+                    <div class="feature-highlights">
+                        <div class="feature">
+                            <strong>Patient Progress Tracking</strong>
+                            <p>Monitor recovery milestones and symptom patterns</p>
+                        </div>
+                        <div class="feature">
+                            <strong>Risk Assessment</strong>
+                            <p>Identify critical cases needing immediate attention</p>
+                        </div>
+                        <div class="feature">
+                            <strong>Treatment Analytics</strong>
+                            <p>Measure program effectiveness and outcomes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

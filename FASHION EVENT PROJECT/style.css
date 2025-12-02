@@ -1,0 +1,759 @@
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* for mobile menu */
+.mobile-menu {
+  background-color: #ec4242de;
+  height: 100vh;
+  width: 100%;
+  position: fixed;
+  z-index: 1;
+  display: none;
+  animation-duration: 0.7s;
+  animation-name: slidein;
+}
+
+@keyframes slidein {
+  from {
+    margin-right: 100%;
+    width: 300%;
+  }
+
+  to {
+    margin-right: 0%;
+    width: 100%;
+  }
+}
+
+.x-icon {
+  text-align: end;
+  font-size: xx-large;
+  padding: 4% 8%;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  gap: 20px;
+}
+
+.mobile-nav li a {
+  font-family: 'lato', sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 44px;
+  color: #2b2e35;
+  text-decoration: none;
+}
+
+.mobile-logo {
+  width: auto;
+  height: 60px;
+}
+
+/* mobile menu ends */
+
+.main-container {
+  margin: 0;
+  height: 100vh;
+}
+
+.top-section {
+  background-image: url("./images/background\ top.jpg");
+  height: auto;
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding-bottom: 10%;
+}
+
+header {
+  padding: 20px 20px;
+}
+
+.hamburger-icon {
+  font-size: xx-large;
+}
+
+.hero-section {
+  margin: 0 5%;
+  padding-top: 30px;
+}
+
+.hero-header-div div h3 {
+  color: brown;
+  font-family: 'lato', sans-serif;
+  margin: 0 0;
+  font-size: 25px;
+}
+
+.hero-header-div h1 {
+  margin: 10px 0;
+  font-family: 'lato', sans-serif;
+  font-size: 45px;
+  font-weight: 900;
+  margin-bottom: 30px;
+  color: #c21b09;
+  line-height: 1em;
+}
+
+.fashion-quote {
+  text-align: left;
+  color: #272a31;
+  padding: 0 4%;
+  background-color: rgb(183, 187, 192, 0.4);
+  border: 2px solid #ffff;
+  font-family: 'lato', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.time-location h2 {
+  margin: 4% 1%;
+  font-family: 'lato', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: #272a31;
+  line-height: 1em;
+}
+
+.time-location p {
+  margin: 4% 1%;
+  font-family: 'lato', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #272a31;
+  line-height: 1em;
+}
+
+.program-section {
+  background-image: url("https://removal.ai/wp-content/uploads/2021/09/black-background-09-wallpaperaccess.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.program-header {
+  margin-top: 0;
+  margin-bottom: 0;
+  text-align: center;
+  font-family: "Lato", sans-serif;
+  color: #fff;
+  font-size: 24px;
+}
+
+.hr {
+  border: 0.5px solid #ec5242;
+  margin: 3% auto;
+  width: 8%;
+}
+
+.programs-holder {
+  margin: 10% 3% 0 3%;
+  list-style: none;
+  padding: 0;
+}
+
+.programs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #272a31;
+  list-style: none;
+  margin-bottom: 9px;
+  padding: 5% 5%;
+  opacity: 0.8;
+}
+
+.program-icon {
+  display: flex;
+  gap: 13%;
+  width: 50%;
+  flex-shrink: 0;
+}
+
+.program-icon div i,
+.program-icon div span {
+  font-size: xx-large;
+  color: #fff;
+  margin: 15px 0;
+}
+
+.program-icon h4 {
+  color: #ec5242;
+  font-family: "Lato", sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.program-text {
+  color: #fff;
+  font-family: "Lato", sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  flex-shrink: 1;
+}
+
+.button {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0 20px 0;
+}
+
+.red-button {
+  padding: 5% 7%;
+  font-family: 'lato', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 auto;
+  background-color: #ec5242;
+  color: #f0f2f5;
+  border: 0;
+}
+
+.speakers-section {
+  padding-top: 10px;
+  padding-bottom: 30px;
+  background-image: url("./images/background\ top.jpg");
+}
+
+.speaker-header {
+  margin-top: 10px;
+  margin-bottom: 0;
+  text-align: center;
+  font-family: "Lato", sans-serif;
+  color: #272a31;
+  font-size: 24px;
+}
+
+.speakers-holder {
+  display: flex;
+  flex-direction: column;
+  margin: 0 3%;
+}
+
+.speaker {
+  display: flex;
+  gap: 5%;
+  margin-bottom: 10px;
+}
+
+.speaker-image img {
+  width: 130px;
+  height: 130px;
+  margin-top: 30px;
+  background-size: contain;
+}
+
+.speaker-name {
+  font-size: 20px;
+  margin-bottom: 0;
+  text-align: left;
+  font-family: "Lato", sans-serif;
+  color: #272a31;
+  font-weight: 900;
+}
+
+.speaker-title {
+  font-size: 13px;
+  font-style: italic;
+  margin-bottom: 0;
+  text-align: left;
+  font-family: "Lato", sans-serif;
+  color: #ec5242;
+  font-weight: 900;
+}
+
+.speaker-title2 {
+  font-size: 13px;
+  margin-bottom: 0;
+  text-align: left;
+  font-family: "Lato", sans-serif;
+  color: #272a31;
+  font-weight: 700;
+}
+
+.hr2 {
+  border: 0.5px solid #272a31;
+  margin: 3% 0;
+  width: 8%;
+}
+
+.partners-section {
+  background-color: #272a31;
+  padding-top: 50px;
+  padding-bottom: 10px;
+}
+
+.partners {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 40px 20px;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.partner-img {
+  width: 30%;
+}
+
+.partner-img img {
+  width: 100%;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 6% 6%;
+  gap: 3%;
+}
+
+.footer-image {
+  width: 40%;
+}
+
+.footer-image img {
+  width: 150px;
+  height: 50px;
+}
+
+.footer-text {
+  font-size: 11px;
+  font-family: "Lato", sans-serif;
+  color: #272a31;
+  font-weight: 900;
+  margin-top: 20px;
+}
+
+.footer-text p {
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+/* About us style below */
+
+.about-hero {
+  text-align: center;
+}
+
+.about-quote {
+  background-color: #b7bbc0;
+  opacity: 0.9;
+  text-align: center;
+}
+
+.contact-quote {
+  text-align: center;
+  color: #272a31;
+  padding: 0 4%;
+  font-family: 'lato', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.about-email {
+  font-weight: 900;
+  text-decoration: underline;
+  line-height: 2%;
+  letter-spacing: normal;
+}
+
+.logo-section {
+  padding-top: 10%;
+}
+
+.logo-holder {
+  margin: 8% 5% 12% 5%;
+  border: solid 1px #272a31;
+}
+
+.logo-holder img {
+  width: 100%;
+}
+
+.line {
+  width: 98%;
+  border-color: #b7bbc0;
+  margin: 0 auto;
+}
+
+.logo-hr {
+  margin-bottom: 8%;
+}
+
+.past-event {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10%;
+  gap: 20px;
+}
+
+.past-event1 {
+  margin: 0 3%;
+  background-image: linear-gradient(rgba(228, 43, 23, 0.5), rgba(221, 43, 23, 0.5)), url(./images/pastwrok1.jpg);
+  padding: 10% 20%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.past-event2 {
+  margin: 0 3%;
+  background-image: linear-gradient(rgba(228, 43, 23, 0.5), rgba(221, 43, 23, 0.5)), url(./images/past2.jpg);
+  padding: 10% 20%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.past-year {
+  font-family: 'lato', sans-serif;
+  font-weight: 900;
+  color: #f0f2f5;
+  text-align: center;
+}
+
+.past-year h4 {
+  font-size: 20px;
+}
+
+.programs:hover {
+  border: #f0f2f5 solid 1px;
+}
+
+.navbar-1,
+.menu,
+.see-more,
+.footer-text1,
+.span-logo-quote {
+  display: none;
+}
+
+@media only screen and (min-width: 768px) {
+  .hamburger-icon {
+    display: none;
+  }
+
+  .top-section {
+    padding-bottom: 1%;
+  }
+
+  header {
+    padding: 0;
+  }
+
+  .navbar-1 {
+    padding: 0.8% 13%;
+    background-color: #2b2e35;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 3%;
+  }
+
+  .navbar-1 i {
+    color: white;
+    font-size: larger;
+  }
+
+  .nav-items {
+    color: #f0f2f5;
+    font-size: 16px;
+    font-family: "Lato", sans-serif;
+    text-decoration: none;
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    padding: 0% 13%;
+    background-color: #fff;
+  }
+
+  .desktop-logo img {
+    width: 40%;
+  }
+
+  .navbar-2 {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    list-style: none;
+    gap: 5%;
+    width: 60%;
+    margin: 0;
+  }
+
+  .nav-items2 {
+    color: #272a31;
+    font-size: 18px;
+    font-weight: 900;
+    font-family: "Lato", sans-serif;
+    text-decoration: none;
+  }
+
+  .campaign {
+    border: #c21b09 solid 4px;
+    padding: 3%;
+    flex-shrink: 0;
+  }
+
+  .campaign-text {
+    color: #c21b09;
+  }
+
+  .hero-section {
+    margin: 7% 13%;
+  }
+
+  .hero-header-div {
+    width: 70%;
+  }
+
+  .hero-header-div div h3 {
+    font-size: 39px;
+  }
+
+  .hero-header-div h1 {
+    font-size: 80px;
+  }
+
+  .fashion-quote {
+    width: 60%;
+    background-color: rgb(183, 187, 192, 0.6);
+    padding: 1% 1% 1% 2%;
+  }
+
+  .fashion-quote p {
+    font-size: 18px;
+  }
+
+  .time-location h2 {
+    font-size: 48px;
+    margin: 4% 0 0 0;
+  }
+
+  .time-location p {
+    font-size: 40px;
+    margin: 1% 0 0 0;
+  }
+
+  .program-section {
+    padding-top: 5%;
+  }
+
+  .program-header {
+    font-size: 40px;
+  }
+
+  .programs-holder {
+    padding: 1% 5%;
+    display: flex;
+    flex-direction: row;
+    gap: 1%;
+    margin: 0;
+  }
+
+  .programs {
+    flex-direction: column;
+    padding: 2%;
+    text-align: center;
+  }
+
+  .program-icon {
+    flex-direction: column;
+    text-align: center;
+    width: auto;
+  }
+
+  .program-icon div span,
+  .program-icon div i {
+    font-size: 60px;
+  }
+
+  .program-icon h4 {
+    color: #ec5242;
+    font-family: "Lato", sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+    margin: 0;
+  }
+
+  .program-text {
+    font-size: 16px;
+    letter-spacing: normal;
+  }
+
+  .button {
+    display: none;
+  }
+
+  .see-more {
+    display: flex;
+    justify-content: center;
+    color: #fff;
+    font-family: "Lato", sans-serif;
+    font-size: 20px;
+    text-decoration: underline;
+    margin: 5% 0;
+  }
+
+  .speakers-section {
+    padding-top: 50px;
+  }
+
+  .speakers-holder {
+    display: flex;
+    flex-direction: row;
+    margin: 0 5%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .speaker-header {
+    font-size: 40px;
+  }
+
+  .speaker {
+    display: flex;
+    gap: 5%;
+    margin-bottom: 10px;
+    width: 48%;
+  }
+
+  .speaker-name {
+    font-size: 22px;
+  }
+
+  .speaker-title,
+  .speaker-title2 {
+    font-size: 16px;
+  }
+
+  .partners {
+    flex-wrap: nowrap;
+    margin: 40px 110px;
+  }
+
+  footer {
+    display: flex;
+    justify-content: center;
+    padding: 3% 0%;
+  }
+
+  .footer-image {
+    width: auto;
+  }
+
+  .footer-image img {
+    width: auto;
+    height: 70px;
+    flex-shrink: 0;
+  }
+
+  .footer-text {
+    display: none;
+  }
+
+  .footer-text1 {
+    display: inline;
+    font-size: 17px;
+    flex-shrink: 1;
+    font-family: "Lato", sans-serif;
+    color: #272a31;
+    font-weight: 400;
+    margin-top: 20px;
+  }
+
+  /* about page */
+
+  .about-hero,
+  .about-quote {
+    margin: 0 auto;
+  }
+
+  .contact-quote {
+    font-size: 18px;
+  }
+
+  .about-hero div h3 {
+    display: none;
+  }
+
+  .logo-quote {
+    width: 50%;
+    margin: 0 auto;
+  }
+
+  .break {
+    display: none;
+  }
+
+  .span-logo-quote {
+    display: inline;
+  }
+
+  .logo-section {
+    padding-top: 3%;
+  }
+
+  .logo-hr {
+    margin: 2% auto;
+  }
+
+  .logo-holder {
+    border: solid 1px #272a31;
+    width: 35%;
+    margin: 3% auto;
+  }
+
+  .past-event {
+    margin-top: 4%;
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .past-event1,
+  .past-event2 {
+    padding: 0;
+    width: 45%;
+  }
+
+  .past-year {
+    font-family: 'lato', sans-serif;
+    font-weight: 900;
+    color: #f0f2f5;
+    text-align: center;
+    width: 300px;
+    margin: 20% auto;
+  }
+
+  .past-year h4 {
+    font-size: 30px;
+    margin: 0;
+    font-weight: 900;
+  }
+
+  .navbar-1 :hover,
+  .menu :hover {
+    color: #ec5242;
+    text-decoration: none;
+  }
+
+  .ft {
+    background-color: #272a31;
+  }
+
+  .abt-ft {
+    color: #fff;
+    font-weight: 400;
+  }
+}
